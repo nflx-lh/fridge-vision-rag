@@ -1,0 +1,14 @@
+flask
+flask_cors
+ultralytics
+opencv-python
+firebase-admin
+python-dotenv
+pillow
+numpy
+replicate
+python-dotenv
+sentence_transformers
+pandas
+faiss-cpu
+torch
