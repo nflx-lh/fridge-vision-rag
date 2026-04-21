@@ -14,15 +14,15 @@ from huggingface_hub import login
 load_dotenv()
 
 # --- Configuration ---
-# Use environment variables or a config file for paths/keys in production
 FAISS_PATH = os.getenv("FAISS_PATH")
 RECIPE_METADATA_PATH = os.getenv("RECIPE_METADATA_PATH")
-HUGGINGFACE_API_TOKEN = os.getenv("HUGGINGFACE_HUB_TOKEN") # MUST be set for Mistral LLM
+HUGGINGFACE_API_TOKEN = os.getenv("HUGGINGFACE_HUB_TOKEN")
+FIREBASE_CREDENTIALS_PATH = os.getenv("FIREBASE_CREDENTIALS_PATH")
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:3000"], supports_credentials=True)
 
-cred = credentials.Certificate("key/fridge-app-d9238-firebase-adminsdk-fbsvc-61910d67bd.json")  # Your Firebase service account JSON
+cred = credentials.Certificate(FIREBASE_CREDENTIALS_PATH)
 firebase_admin.initialize_app(cred)
 db = firestore.client()
 inventory_ref = db.collection("fridgeInventory")  # Firestore collection

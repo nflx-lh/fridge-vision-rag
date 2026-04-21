@@ -3,8 +3,6 @@
 import React, { useState } from 'react';
 import { Card, CardContent, Button, Typography, FormControl, InputLabel, Select, MenuItem, Grid, Checkbox, ListItemText } from '@mui/material';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
-import { useRouter } from 'next/router';
-import { CheckBox } from '@mui/icons-material';
 import RecipeDisplay from './RecipeDisplay'
 
 export default function recipe() {
